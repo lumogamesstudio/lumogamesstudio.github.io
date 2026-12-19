@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumo Games</title>
+<meta name="description" content="Lumo Games — small, calm mobile games made with care. Renk Kapısı (Paint Pass), Yıldız İpliği (Starthread).">
+<meta name="theme-color" content="#0d1124">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d1124'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23ffd48a'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0d1124; --bg2:#141936; --card:#171c3b; --line:#262c55;
+    --text:#eceefa; --muted:#a3a8c9; --accent:#ffd48a; --violet:#b6a4f5;
+  }
+  *{box-sizing:border-box}
+  html{color-scheme:dark}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,transparent 51%),
+      radial-gradient(1px 1px at 78% 12%,#fff6 50%,transparent 51%),
+      radial-gradient(1.5px 1.5px at 64% 42%,#fff5 50%,transparent 51%),
+      radial-gradient(1px 1px at 30% 66%,#fff5 50%,transparent 51%),
+      radial-gradient(1px 1px at 88% 74%,#fff6 50%,transparent 51%),
+      radial-gradient(1.5px 1.5px at 8% 88%,#fff4 50%,transparent 51%),
+      radial-gradient(900px 500px at 85% -10%,#1d2350 0%,transparent 70%),
+      radial-gradient(700px 500px at -10% 110%,#191e45 0%,transparent 70%);}
+  a{color:inherit}
+  .wrap{max-width:980px;margin:0 auto;padding:0 22px}
+  header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:.2px}
+  .mark{width:38px;height:38px;border-radius:11px;background:var(--bg2);border:1px solid var(--line);display:grid;place-items:center}
+  .mark i{width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px #ffd48a66}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg2)}
+  .lang button{border:0;background:none;color:var(--muted);font:600 13px/1 inherit;padding:8px 12px;border-radius:999px;cursor:pointer}
+  .lang button[aria-pressed=true]{background:var(--card);color:var(--text)}
+  .hero{padding:48px 0 40px}
+  .hero h1{font-size:clamp(32px,6vw,50px);line-height:1.1;margin:0 0 16px;letter-spacing:-.5px;max-width:14em}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{color:var(--muted);font-size:18px;max-width:36em;margin:0}
+  h2{font-size:14px;text-transform:uppercase;letter-spacing:1.6px;color:var(--muted);font-weight:600;margin:28px 0 16px}
+  .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+  .game{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:16px}
+  .top{display:flex;gap:16px;align-items:center}
+  .icon{width:76px;height:76px;border-radius:18px;flex:none;overflow:hidden;border:1px solid var(--line)}
+  .icon img,.icon svg{width:100%;height:100%;display:block}
+  .game h3{margin:0;font-size:21px;line-height:1.2}
+  .game .en{color:var(--muted);font-size:14px;margin-top:3px}
+  .badge{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .badge.live{color:#9fe3b8;border-color:#2f5a44;background:#173226}
+  .game p{margin:0;color:var(--muted)}
+  .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14px;padding:10px 15px;border-radius:12px;border:1px solid var(--line);background:var(--bg2)}
+  .btn:hover{border-color:#3a4280}
+  .btn.primary{background:var(--accent);color:#1b1630;border-color:var(--accent)}
+  .btn.primary:hover{filter:brightness(1.05)}
+  .btn svg{width:16px;height:16px}
+  .btn.off{opacity:.55;pointer-events:none}
+  .about{margin:56px 0 0;padding:26px;border:1px solid var(--line);border-radius:22px;background:var(--bg2);display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .about h4{margin:0 0 6px;font-size:16px}
+  .about p{margin:0;color:var(--muted);font-size:15px}
+  footer{margin:48px 0 40px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 22px;color:var(--muted);font-size:14px}
+  footer a{color:var(--muted)}
+  footer .grow{flex:1}
+  [data-l]{display:none}
+  html[lang=tr] [data-l=tr],html[lang=en] [data-l=en]{display:revert}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./"><span class="mark"><i></i></span>Lumo Games</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="lt" aria-pressed="true">TR</button><button id="le" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1><span data-l="tr">Küçük, sakin ve <em>özenle</em> yapılmış mobil oyunlar.</span><span data-l="en">Small, calm mobile games, <em>made with care</em>.</span></h1>
+    <p><span data-l="tr">Lumo Games bağımsız bir oyun stüdyosu. Birkaç dakikada açıp kapatabileceğin, gözü yormayan, oyuncuya saygılı oyunlar yapıyoruz.</span><span data-l="en">Lumo Games is an independent studio. We make games you can enjoy in a few minutes: easy on the eyes and fair to the player.</span></p>
+  </section>
+
+  <h2><span data-l="tr">Oyunlarımız</span><span data-l="en">Our games</span></h2>
+  <div class="games">
+
+    <article class="game">
+      <div class="top">
+        <div class="icon">
+          <svg viewBox="0 0 76 76" aria-hidden="true">
+            <rect width="76" height="76" fill="#160f33"/>
+            <path d="M22 26c0 0-8 10-8 15a8 8 0 0 0 16 0c0-5-8-15-8-15z" fill="#ff5b7a"/>
+            <path d="M38 20c0 0-8 10-8 15a8 8 0 0 0 16 0c0-5-8-15-8-15z" fill="#ffd24d"/>
+            <path d="M54 26c0 0-8 10-8 15a8 8 0 0 0 16 0c0-5-8-15-8-15z" fill="#4da3ff"/>
+            <rect x="14" y="54" width="48" height="5" rx="2.5" fill="#9b7bff" opacity=".85"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Renk Kapısı</h3>
+          <div class="en">Paint Pass</div>
+          <span class="badge live"><span data-l="tr">Yayında</span><span data-l="en">Available now</span></span>
+        </div>
+      </div>
+      <p><span data-l="tr">Boyaları karıştır, topunun rengine uyan kapıdan geç. Kırmızı + sarı turuncu yapar; peki kapı mor isterse?</span><span data-l="en">Mix paint on the fly and pass the door that matches your ball. Red + yellow makes orange… but what if the door wants purple?</span></p>
+      <div class="links">
+        <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.lumogames.renkkapisi" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.5v19l10-9.5L4 2.5zm11.4 8.2L6.6 2.2l11.5 6.6-2.7 1.9zm0 2.6 2.7 1.9-11.5 6.6 8.8-8.5zm3.9-3.6 2.9 1.7c.7.4.7 1.4 0 1.8l-2.9 1.7-3-2.6 3-2.6z"/></svg>
+          Google Play</a>
+        <a class="btn off" aria-disabled="true">App Store · <span data-l="tr">yakında</span><span data-l="en">soon</span></a>
+        <a class="btn" href="renk-kapisi/"><span data-l="tr">Tarayıcıda oyna</span><span data-l="en">Play in browser</span></a>
+        <a class="btn" href="privacy-policy.html"><span data-l="tr">Gizlilik</span><span data-l="en">Privacy</span></a>
+      </div>
+    </article>
+
+    <article class="game">
+      <div class="top">
+        <div class="icon"><img src="data:image/jpeg;base64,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" alt=""></div>
+        <div>
+          <h3>Yıldız İpliği</h3>
+          <div class="en">Starthread</div>
+          <span class="badge"><span data-l="tr">Yakında</span><span data-l="en">Coming soon</span></span>
+        </div>
+      </div>
+      <p><span data-l="tr">Tüm yıldızları tek iplikle dik. En kısa yolu bul, ipliğin yetsin ve her gökyüzünün ardındaki takımyıldızı ortaya çıkar.</span><span data-l="en">Stitch every star with a single thread. Find the shortest route, make it last and reveal the constellation hidden in each sky.</span></p>
+      <div class="links">
+        <a class="btn off" aria-disabled="true">Google Play · <span data-l="tr">yakında</span><span data-l="en">soon</span></a>
+        <a class="btn off" aria-disabled="true">App Store · <span data-l="tr">yakında</span><span data-l="en">soon</span></a>
+        <a class="btn" href="starthread-privacy.html"><span data-l="tr">Gizlilik</span><span data-l="en">Privacy</span></a>
+      </div>
+    </article>
+
+  </div>
+
+  <section class="about">
+    <div>
+      <h4><span data-l="tr">Adil reklamlar</span><span data-l="en">Fair ads</span></h4>
+      <p><span data-l="tr">Ödüllü reklamlar her zaman isteğe bağlı. Ara reklamlar seyrek ve oyunun ortasında asla çıkmaz.</span><span data-l="en">Rewarded ads are always optional. Interstitials are rare and never interrupt a game in progress.</span></p>
+    </div>
+    <div>
+      <h4><span data-l="tr">Hesap yok, veri bizde yok</span><span data-l="en">No accounts, no data on our side</span></h4>
+      <p><span data-l="tr">Oyun ilerlemen yalnızca telefonunda saklanır. Sunucumuz yok, kişisel bilgi toplamıyoruz.</span><span data-l="en">Your progress stays on your phone. We run no servers and collect no personal information.</span></p>
+    </div>
+    <div>
+      <h4><span data-l="tr">İletişim</span><span data-l="en">Contact</span></h4>
+      <p><span data-l="tr">Soru, öneri ya da hata bildirimi için:</span><span data-l="en">Questions, ideas or bug reports:</span><br><a href="mailto:mustafagorunuss@gmail.com">mustafagorunuss@gmail.com</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <span class="grow">© 2026 Lumo Games</span>
+    <a href="privacy-policy.html"><span data-l="tr">Renk Kapısı gizlilik politikası</span><span data-l="en">Paint Pass privacy policy</span></a>
+    <a href="starthread-privacy.html"><span data-l="tr">Yıldız İpliği gizlilik politikası</span><span data-l="en">Starthread privacy policy</span></a>
+    <a href="app-ads.txt">app-ads.txt</a>
+  </footer>
+</div>
+<script>
+(function(){
+  var root=document.documentElement,lt=document.getElementById('lt'),le=document.getElementById('le');
+  function set(l){root.lang=l;lt.setAttribute('aria-pressed',l==='tr');le.setAttribute('aria-pressed',l==='en');
+    try{localStorage.setItem('lumo_site_lang',l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem('lumo_site_lang')}catch(e){}
+  set(saved||((navigator.language||'').toLowerCase().indexOf('tr')===0?'tr':'en'));
+  lt.onclick=function(){set('tr')};le.onclick=function(){set('en')};
+})();
+</script>
+</body>
+</html>
